@@ -1,60 +1,140 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# API REST - Sistema de Gestión
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+![Laravel](https://img.shields.io/badge/Laravel-11.x-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)
+![PHP](https://img.shields.io/badge/PHP-8.2+-777BB4?style=for-the-badge&logo=php&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
+![Composer](https://img.shields.io/badge/Composer-885630?style=for-the-badge&logo=composer&logoColor=white)
 
-## About Laravel
+API RESTful desarrollada con Laravel para la gestión de estudiantes.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Descripción
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Este proyecto implementa una API REST con operaciones CRUD completas. Incluye validación de datos, manejo de errores y respuestas JSON estructuradas.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
 
-## Learning Laravel
+## Instalación
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+```bash
+# Clonar repositorio
+git clone <url-repositorio>
+cd <nombre-proyecto>
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+# Instalar dependencias
+composer install
 
-## Laravel Sponsors
+# Configurar entorno
+cp .env.example .env
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+# Editar .env con credenciales de base de datos
 
-### Premium Partners
+# Ejecutar migraciones
+php artisan migrate
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+# Iniciar servidor de desarrollo
+php artisan serve
 
-## Contributing
+# Acceder a la API
+http://localhost:8000/api/students
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Estructura del Proyecto
 
-## Code of Conduct
+```
+app/
+├── Http/
+│   └── Controllers/
+│       ├── Controller.php
+│       └── Api/
+│           └── songController.php
+└── Models/
+    └── Student.php
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+database/
+└── migrations/
+    └── 2025_12_04_005332_create_students_table.php
 
-## Security Vulnerabilities
+routes/
+└── api.php
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Endpoints
 
-## License
+### Estudiantes
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
-api-laravel
+```
+GET     /api/students           Listar todos
+GET     /api/students/{id}      Obtener uno
+POST    /api/students           Crear
+PUT     /api/students/{id}      Actualizar completo
+PATCH   /api/students/{id}      Actualizar parcial
+DELETE  /api/students/{id}      Eliminar
+```
+## Modelo de Datos
+
+### Tabla: students
+
+| Campo | Tipo | Descripción |
+|-------|------|-------------|
+| id | bigint | ID autoincremental |
+| name | string | Nombre del estudiante |
+| email | string | Correo electrónico |
+| phone | string | Teléfono |
+| language | string | Lenguaje de Programación |
+| created_at | timestamp | Fecha de creación |
+| updated_at | timestamp | Fecha de actualización |
+
+## Validaciones
+
+Campos requeridos para estudiantes:
+- name: requerido
+- email: requerido, formato email válido
+- phone: requerido
+- language: requerido
+
+## Comandos Útiles
+
+```bash
+# Ver rutas
+php artisan route:list
+
+# Limpiar caché
+php artisan cache:clear
+php artisan config:clear
+
+# Revertir migraciones
+php artisan migrate:rollback
+
+# Recargar base de datos
+php artisan migrate:fresh
+```
+
+## Respuestas de la API
+
+### Éxito (200)
+```json
+{
+    "id": 1,
+    "name": "Juan Pérez",
+    "email": "juan@example.com",
+    "phone": "+52 444 123 4567",
+    "language": "PHP"
+}
+```
+
+### Error de validación (400)
+```json
+{
+    "message": "Datos incorrectos",
+    "error": {
+        "email": ["El campo email debe ser válido"]
+    }
+}
+```
+
+### Recurso no encontrado (404)
+```json
+{
+    "status": "error",
+    "message": "Estudiante no encontrado"
+}
+```
